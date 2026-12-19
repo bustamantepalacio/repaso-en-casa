@@ -128,23 +128,27 @@ function showLevels(activity) {
   prompt.focus();
 }
 
-function audioControl(questionText) {
+function audioControl(text, buttonLabel, disclosure) {
   const control = element('div', '', 'question-audio');
   const button = element('button', '', 'listen-button');
   button.type = 'button';
   const icon = element('span', '🔊');
   icon.setAttribute('aria-hidden', 'true');
-  const label = element('span', 'Escuchar');
+  const label = element('span', buttonLabel);
   button.append(icon, label);
   const status = element('p', '', 'audio-status');
   status.setAttribute('role', 'status');
   control.append(button, status);
+  let playing = false;
+
+  disclosure?.addEventListener('toggle', () => {
+    if (!disclosure.open && playing) stopSpeech?.();
+  });
 
   button.addEventListener('click', () => {
-    if (stopSpeech) {
-      stopSpeech();
-      return;
-    }
+    const wasPlaying = playing;
+    stopSpeech?.();
+    if (wasPlaying) return;
 
     const speech = window.speechSynthesis;
     if (!speech || typeof SpeechSynthesisUtterance !== 'function') {
@@ -154,7 +158,7 @@ function audioControl(questionText) {
 
     const voices = speech.getVoices().filter(voice => /^es(?:-|$)/i.test(voice.lang));
     const voice = voices.find(voice => voice.localService) ?? voices[0];
-    const utterance = new SpeechSynthesisUtterance(questionText
+    const utterance = new SpeechSynthesisUtterance(text
       .replaceAll('+', ' más ')
       .replaceAll('−', ' menos ')
       .replaceAll('=', ' igual a ')
@@ -166,7 +170,8 @@ function audioControl(questionText) {
     function finish() {
       if (stopSpeech !== stop) return;
       stopSpeech = undefined;
-      label.textContent = 'Escuchar';
+      playing = false;
+      label.textContent = buttonLabel;
     }
 
     function stop() {
@@ -182,6 +187,7 @@ function audioControl(questionText) {
 
     status.textContent = '';
     label.textContent = 'Detener audio';
+    playing = true;
     stopSpeech = stop;
     utterance.onend = finish;
     utterance.onerror = fail;
@@ -214,6 +220,7 @@ function showQuestion(session, index) {
     if (drawingVisible) support.append(drawing);
     else hint.append(drawing);
   }
+  hint.append(audioControl(question.pista, 'Escuchar pista', hint));
   support.append(hint);
 
   const answers = element('div', '', 'answers');
@@ -265,7 +272,7 @@ function showQuestion(session, index) {
 
   gameContent.replaceChildren(
     element('p', `${reviewing ? 'Repaso · ' : ''}${level.titulo} · Pregunta ${index + 1} de ${round.length}`, 'step'),
-    heading, prompt, audioControl(question.texto), support, answers, feedback, next
+    heading, prompt, audioControl(question.texto, 'Escuchar'), support, answers, feedback, next
   );
   if (!gameDialog.open) gameDialog.showModal();
   prompt.focus();
