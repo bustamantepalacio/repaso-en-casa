@@ -4,6 +4,8 @@ const gameContent = document.querySelector('#game-content');
 const progressDialog = document.querySelector('#progress-dialog');
 const progressCount = document.querySelector('#progress-count');
 const storageKey = 'repaso-en-casa:estrellas';
+const roundHistory = new Map();
+const questionsPerRound = 4;
 
 let earned = [];
 try {
@@ -22,6 +24,54 @@ function element(tag, value, className) {
   return node;
 }
 
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function startRound(activity, level) {
+  const key = `repaso-en-casa:ronda:${activity.id}:${level.titulo}`;
+  let previous = roundHistory.get(key);
+  try {
+    previous = JSON.parse(localStorage.getItem(key)) ?? previous;
+  } catch {
+    // El historial en memoria también permite variar las rondas.
+  }
+
+  const lastQuestions = new Set(Array.isArray(previous?.preguntas) ? previous.preguntas : []);
+  const shuffled = shuffle(level.preguntas);
+  const selected = shuffled.filter(question => !lastQuestions.has(question.texto))
+    .concat(shuffled.filter(question => lastQuestions.has(question.texto)))
+    .slice(0, questionsPerRound);
+  const orders = { ...previous?.opciones };
+  const round = selected.map(question => {
+    const original = question.opciones.map((_, index) => index);
+    const order = shuffle(original);
+    if (JSON.stringify(order) === JSON.stringify(orders[question.texto] ?? original)) {
+      order.push(order.shift());
+    }
+    orders[question.texto] = order;
+    return {
+      ...question,
+      opciones: order.map(index => question.opciones[index]),
+      correcta: order.indexOf(question.correcta),
+    };
+  });
+
+  const history = { preguntas: selected.map(question => question.texto), opciones: orders };
+  roundHistory.set(key, history);
+  try {
+    localStorage.setItem(key, JSON.stringify(history));
+  } catch {
+    // La ronda actual y las siguientes funcionan sin guardar en disco.
+  }
+  showQuestion(activity, level, round, 0);
+}
+
 function showLevels(activity) {
   const heading = element('h2', activity.titulo);
   heading.id = 'game-title';
@@ -36,7 +86,7 @@ function showLevels(activity) {
       element('strong', level.titulo),
       element('span', level.descripcion, 'level-description')
     );
-    button.addEventListener('click', () => showQuestion(activity, level, 0));
+    button.addEventListener('click', () => startRound(activity, level));
     choices.append(button);
   }
 
@@ -45,8 +95,8 @@ function showLevels(activity) {
   prompt.focus();
 }
 
-function showQuestion(activity, level, index) {
-  const question = level.preguntas[index];
+function showQuestion(activity, level, round, index) {
+  const question = round[index];
   const heading = element('h2', activity.titulo);
   heading.id = 'game-title';
   const prompt = element('p', question.texto, 'question');
@@ -67,7 +117,7 @@ function showQuestion(activity, level, index) {
   const answers = element('div', '', 'answers');
   const feedback = element('p', '', 'feedback');
   feedback.setAttribute('role', 'status');
-  const last = index === level.preguntas.length - 1;
+  const last = index === round.length - 1;
   const next = element('button', last ? 'Ver mi estrella' : 'Siguiente', 'primary-button');
   next.type = 'button';
   next.hidden = true;
@@ -99,11 +149,11 @@ function showQuestion(activity, level, index) {
 
   next.addEventListener('click', () => {
     if (last) showResult(activity);
-    else showQuestion(activity, level, index + 1);
+    else showQuestion(activity, level, round, index + 1);
   });
 
   gameContent.replaceChildren(
-    element('p', `${level.titulo} · Pregunta ${index + 1} de ${level.preguntas.length}`, 'step'),
+    element('p', `${level.titulo} · Pregunta ${index + 1} de ${round.length}`, 'step'),
     heading, prompt, support, answers, feedback, next
   );
   prompt.focus();

@@ -37,6 +37,18 @@ const actividades = [
             dibujo: '☕  🐸  ✋', alternativa: 'Una taza, una rana y una mano',
             pista: 'Nombra cada dibujo. Busca el que empieza con el sonido de «mamá».',
           },
+          {
+            texto: '¿Con qué letra empieza «taza»?', opciones: ['P', 'T', 'S'], correcta: 1,
+            dibujo: '☕', alternativa: 'Una taza', pista: 'Di «taza» despacio y escucha el primer sonido.',
+          },
+          {
+            texto: 'Une «so» y «pa». ¿Qué palabra sale?', opciones: ['Sapo', 'Sopa', 'Ropa'], correcta: 1,
+            dibujo: 'SO + PA', alternativa: 'La sílaba so junto a la sílaba pa', pista: 'Di las dos sílabas por separado. Luego júntalas.',
+          },
+          {
+            texto: '¿Con qué vocal empieza «uva»?', opciones: ['E', 'I', 'U'], correcta: 2,
+            dibujo: '🍇', alternativa: 'Un racimo de uvas', pista: 'Alarga el primer sonido al decir «uva».',
+          },
         ],
       },
       {
@@ -67,6 +79,18 @@ const actividades = [
             texto: 'Leo bebe agua. ¿Qué bebe Leo?', opciones: ['Agua', 'Leche', 'Zumo'], correcta: 0,
             pista: 'Busca la palabra que va después de «bebe».',
           },
+          {
+            texto: '¿Cuál de estas palabras tiene una sola sílaba?', opciones: ['Pan', 'Taza', 'Camino'], correcta: 0,
+            pista: 'Di cada palabra con palmadas. Busca la que necesita una sola.',
+          },
+          {
+            texto: '¿Qué palabra rima con «pato»?', opciones: ['Plato', 'Lago', 'Pala'], correcta: 0,
+            pista: 'Lee solo el final de cada palabra. Busca el mismo sonido que en «pato».',
+          },
+          {
+            texto: 'Iris lleva un libro rojo. ¿De qué color es el libro?', opciones: ['Azul', 'Amarillo', 'Rojo'], correcta: 2,
+            pista: 'Mira la palabra que va después de «libro».',
+          },
         ],
       },
       {
@@ -96,6 +120,18 @@ const actividades = [
           {
             texto: 'Julia oyó el timbre. Fue a abrir y vio a su abuelo. ¿Quién estaba en la puerta?', opciones: ['Su abuelo', 'Su maestra', 'Su hermana'], correcta: 0,
             pista: 'Al abrir la puerta, Julia vio a alguien. Busca a esa persona al final.',
+          },
+          {
+            texto: 'Alma miró por la ventana. Vio al perro dormir bajo el árbol. ¿Dónde dormía el perro?', opciones: ['Bajo el árbol', 'En la cama', 'Junto a la ventana'], correcta: 0,
+            pista: 'Busca en la segunda frase el lugar donde duerme el perro.',
+          },
+          {
+            texto: 'Marcos tenía frío. Se puso el abrigo y salió a jugar. ¿Por qué se puso el abrigo?', opciones: ['Porque tenía hambre', 'Porque tenía frío', 'Porque quería dormir'], correcta: 1,
+            pista: 'Lee la primera frase. Te dice cómo se sentía Marcos.',
+          },
+          {
+            texto: 'Lina guardó las ceras. Después llevó su dibujo a la cocina. ¿Qué llevó a la cocina?', opciones: ['Las ceras', 'El estuche', 'Su dibujo'], correcta: 2,
+            pista: 'Busca en la segunda frase qué llevó Lina.',
           },
         ],
       },
@@ -141,6 +177,18 @@ const actividades = [
             dibujo: '1 2 3 4 5 6 7 8 9 10', alternativa: 'Los números del uno al diez en orden',
             pista: 'Busca el 3, el 6 y el 10 en la fila. ¿Cuál está más a la izquierda?',
           },
+          {
+            texto: '¿Cuántas flores hay?', opciones: ['5', '3', '4'], correcta: 2,
+            dibujo: '🌼 🌼 🌼 🌼', alternativa: 'Flor, flor, flor y flor', pista: 'Señala las flores de una en una mientras cuentas.',
+          },
+          {
+            texto: '¿Qué número viene después del 8?', opciones: ['9', '7', '10'], correcta: 0,
+            dibujo: '7 → 8 → □ → 10', alternativa: 'Siete, ocho, un espacio en blanco y diez', pista: 'Cuenta hacia delante un paso desde el 8.',
+          },
+          {
+            texto: '¿Qué número falta entre el 3 y el 5?', opciones: ['4', '2', '6'], correcta: 0,
+            dibujo: '2 → 3 → □ → 5', alternativa: 'Dos, tres, un espacio en blanco y cinco', pista: 'Cuenta desde el 2. Di el número que va entre el 3 y el 5.',
+          },
         ],
       },
       {
@@ -171,6 +219,18 @@ const actividades = [
             texto: 'Tienes 10 pegatinas y regalas 4. ¿Cuántas te quedan?', opciones: ['5', '7', '6'], correcta: 2,
             dibujo: '★ ★ ★ ★ ★\n★ ★ ★ ★ ★', alternativa: 'Dos filas de cinco estrellas', pista: 'Tapa cuatro estrellas y cuenta las que todavía ves.',
           },
+          {
+            texto: 'Hay 4 coches y llegan 3 más. ¿Cuántos hay ahora?', opciones: ['6', '7', '8'], correcta: 1,
+            dibujo: '4 + 🚗 🚗 🚗', alternativa: 'Cuatro coches y tres coches más', pista: 'Empieza en 4 y avanza un número por cada coche que llega.',
+          },
+          {
+            texto: 'Tienes 8 galletas y comes 2. ¿Cuántas quedan?', opciones: ['5', '7', '6'], correcta: 2,
+            dibujo: '🍪🍪🍪🍪\n🍪🍪🍪🍪', alternativa: 'Dos filas de cuatro galletas', pista: 'Tapa dos galletas con el dedo. Cuenta las que ves.',
+          },
+          {
+            texto: '¿Cuánto es 2 + 6?', opciones: ['8', '7', '9'], correcta: 0,
+            pista: 'Empieza por el número más grande. Cuenta dos pasos hacia delante.',
+          },
         ],
       },
       {
@@ -200,6 +260,18 @@ const actividades = [
           {
             texto: '¿Qué número falta para completar 20? 17 + __ = 20', opciones: ['4', '3', '2'], correcta: 1,
             dibujo: '17 → 18 → 19 → 20', alternativa: 'Diecisiete, dieciocho, diecinueve y veinte en orden', pista: 'Empieza en 17. Cuenta cuántos saltos necesitas para llegar al 20.',
+          },
+          {
+            texto: 'Tienes 14 canicas y pierdes 3. ¿Cuántas te quedan?', opciones: ['10', '11', '12'], correcta: 1,
+            dibujo: '14 − ● ● ●', alternativa: 'Catorce menos tres puntos', pista: 'Da un paso hacia atrás desde el 14 por cada canica que pierdes.',
+          },
+          {
+            texto: 'En una caja hay 7 pinceles y en otra hay 8. ¿Cuántos pinceles hay entre las dos?', opciones: ['16', '14', '15'], correcta: 2,
+            pista: 'Empieza en el 8 y cuenta siete pasos más.',
+          },
+          {
+            texto: 'Tienes 15 euros. ¿Cuántos te faltan para tener 20?', opciones: ['5', '4', '6'], correcta: 0,
+            dibujo: '15 → 16 → 17 → 18 → 19 → 20', alternativa: 'Los números del quince al veinte en orden', pista: 'Cuenta los saltos entre el 15 y el 20, sin contar el número de salida.',
           },
         ],
       },
@@ -245,6 +317,18 @@ const actividades = [
             dibujo: '● ■ ● ■ □', alternativa: 'Círculo, cuadrado, círculo, cuadrado y un espacio en blanco',
             pista: 'Empieza otra pareja igual a la primera.',
           },
+          {
+            texto: '¿Qué dibujo sigue en este patrón?', opciones: ['Manzana', 'Uvas', 'Plátano'], correcta: 2,
+            dibujo: '🍌 🍎 🍌 🍎 □', alternativa: 'Plátano, manzana, plátano, manzana y un espacio en blanco', pista: 'Mira la primera pareja. Empieza otra pareja igual.',
+          },
+          {
+            texto: '¿Qué animal vive en el agua?', opciones: ['Pez', 'Gato', 'Gallina'], correcta: 0,
+            dibujo: '🐟 🐈 🐔', alternativa: 'Un pez, un gato y una gallina', pista: 'Mira cuál usa aletas para moverse.',
+          },
+          {
+            texto: '¿Qué objeto puedes usar para escuchar música?', opciones: ['Sombrero', 'Auriculares', 'Cuchara'], correcta: 1,
+            dibujo: '👒 🎧 🥄', alternativa: 'Un sombrero, unos auriculares y una cuchara', pista: 'Piensa qué objeto se coloca sobre las orejas.',
+          },
         ],
       },
       {
@@ -275,6 +359,18 @@ const actividades = [
             texto: 'Una caja es más alta que un vaso. Un armario es más alto que la caja. ¿Qué es más alto que los otros dos?', opciones: ['El vaso', 'El armario', 'La caja'], correcta: 1,
             pista: 'Ordena los tres objetos del más bajo al más alto. ¿Cuál queda al final?',
           },
+          {
+            texto: 'Sigue el patrón: triángulo, círculo, círculo, triángulo, círculo, círculo…', opciones: ['Cuadrado', 'Triángulo', 'Círculo'], correcta: 1,
+            dibujo: '▲ ● ●  ▲ ● ●  □', alternativa: 'Dos grupos de un triángulo y dos círculos, y un espacio en blanco', pista: 'Empieza otro grupo igual. ¿Qué figura iba al principio?',
+          },
+          {
+            texto: '¿Qué tienen en común una manzana y una pera?', opciones: ['Son frutas', 'Son juguetes', 'Son muebles'], correcta: 0,
+            dibujo: '🍎 🍐', alternativa: 'Una manzana y una pera', pista: 'Piensa en qué grupo las pondrías al ordenar la compra.',
+          },
+          {
+            texto: '¿Qué haces primero para lavarte las manos?', opciones: ['Secarlas', 'Cerrar el grifo', 'Mojarlas'], correcta: 2,
+            pista: 'Piensa en el paso que haces antes de usar el jabón.',
+          },
         ],
       },
       {
@@ -304,6 +400,18 @@ const actividades = [
           {
             texto: 'Hay que poner la mesa antes de comer y recogerla después. ¿En qué orden lo haces?', opciones: ['Poner, comer, recoger', 'Comer, recoger, poner', 'Recoger, poner, comer'], correcta: 0,
             dibujo: '□  →  🍽️  →  □', alternativa: 'Un espacio en blanco, comer y otro espacio en blanco', pista: 'Pon «comer» en medio. Ahora busca qué va antes y qué va después.',
+          },
+          {
+            texto: 'En la fila, Emma va detrás de Joel y delante de Mara. ¿Quién va primero?', opciones: ['Mara', 'Joel', 'Emma'], correcta: 1,
+            dibujo: '□ → □ → □', alternativa: 'Tres espacios para ordenar a los niños', pista: 'Coloca a Emma en medio. ¿Quién estaba delante de ella?',
+          },
+          {
+            texto: 'Buscas algo redondo y que se pueda comer. ¿Qué eliges?', opciones: ['Un balón', 'Una zanahoria', 'Una naranja'], correcta: 2,
+            pista: 'Descarta lo que no se come. Mira la forma de lo que queda.',
+          },
+          {
+            texto: 'Un vaso, un plato y una taza están en la mesa. El plato está entre el vaso y la taza. La taza está a la derecha. ¿Qué está a la izquierda?', opciones: ['El vaso', 'El plato', 'La taza'], correcta: 0,
+            dibujo: '□  🍽️  ☕', alternativa: 'Un espacio a la izquierda, un plato en medio y una taza a la derecha', pista: 'Pon el plato en el centro y la taza a la derecha. ¿Qué objeto te queda por colocar?',
           },
         ],
       },
