@@ -74,8 +74,18 @@ dialog::backdrop { background: rgb(37 25 61 / 50%); }
 .level-description { color: var(--muted); font-size: .9rem; }
 .feedback { min-height: 24px; margin: 12px 0 8px; font-weight: 650; }
 .result-star { margin: 0; color: #996100; font-size: 2.5rem; line-height: 1; }
-.progress-list { list-style: none; display: grid; gap: 8px; padding: 0; }
-.progress-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 8px; background: #f7f3ff; }
+.progress-note, .progress-meta, .progress-empty { color: var(--muted); font-size: .88rem; line-height: 1.4; }
+#progress-dialog .dialog-close { position: sticky; top: 10px; z-index: 1; display: flex; justify-content: flex-end; height: 0; margin-right: 12px; }
+.progress-groups { display: grid; gap: 16px; }
+.progress-group h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 0 8px; font-size: 1.15rem; }
+.progress-star { color: #825300; font: 650 .82rem "Segoe UI", system-ui, sans-serif; }
+.progress-level { margin-top: 6px; border-radius: 10px; background: #f7f3ff; }
+.progress-level summary { min-height: 48px; padding: 8px 12px; cursor: pointer; font-weight: 750; }
+.progress-meta { display: block; margin-top: 2px; font-weight: 500; }
+.progress-level summary .progress-meta { padding-left: 1rem; }
+.progress-questions { display: grid; gap: 8px; margin: 0; padding: 0 14px 12px 30px; }
+.progress-questions li { overflow-wrap: anywhere; }
+.progress-empty { margin: 0; padding: 0 12px 10px; }
 
 @media (max-width: 720px) {
   .shell { padding-inline: 16px; }

@@ -5,6 +5,7 @@ const progressDialog = document.querySelector('#progress-dialog');
 const progressCount = document.querySelector('#progress-count');
 const storageKey = 'repaso-en-casa:estrellas';
 const roundHistory = new Map();
+const unsavedPractice = new Map();
 const questionsPerRound = 4;
 
 let earned = [];
@@ -22,6 +23,34 @@ function element(tag, value, className) {
   node.textContent = value;
   if (className) node.className = className;
   return node;
+}
+
+function practiceKey(activity, level, question) {
+  return `repaso-en-casa:ejercicio:${activity.id}:${level.titulo}:${question.texto}`;
+}
+
+function readPractice(key) {
+  if (unsavedPractice.has(key)) return unsavedPractice.get(key);
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Number.isSafeInteger(saved?.mistakes) && saved.mistakes >= 0) return saved;
+  } catch {
+    // Los datos de otros ejercicios siguen disponibles.
+  }
+}
+
+function recordPractice(key, incorrect) {
+  const previous = readPractice(key);
+  const result = {
+    mistakes: (previous?.mistakes ?? 0) + Number(incorrect),
+    review: incorrect,
+  };
+  try {
+    localStorage.setItem(key, JSON.stringify(result));
+    unsavedPractice.delete(key);
+  } catch {
+    unsavedPractice.set(key, result);
+  }
 }
 
 function shuffle(items) {
@@ -121,20 +150,25 @@ function showQuestion(activity, level, round, index) {
   const next = element('button', last ? 'Ver mi estrella' : 'Siguiente', 'primary-button');
   next.type = 'button';
   next.hidden = true;
+  const key = practiceKey(activity, level, question);
   let answered = false;
+  let hadMistake = false;
 
   question.opciones.forEach((choice, option) => {
     const button = element('button', choice, 'answer');
     button.type = 'button';
     button.addEventListener('click', () => {
-      if (answered) return;
+      if (answered || button.dataset.state === 'incorrect') return;
       if (option !== question.correcta) {
+        hadMistake = true;
+        recordPractice(key, true);
         button.dataset.state = 'incorrect';
         feedback.textContent = 'Prueba con otra respuesta.';
         return;
       }
 
       answered = true;
+      if (!hadMistake) recordPractice(key, false);
       button.dataset.state = 'correct';
       for (const answer of answers.children) {
         answer.setAttribute('aria-disabled', 'true');
@@ -206,14 +240,53 @@ progressCount.textContent = earned.length;
 document.querySelector('#open-progress').addEventListener('click', () => {
   document.querySelector('#progress-summary').textContent =
     `Has conseguido ${earned.length} de ${actividades.length} estrellas.`;
-  const list = document.querySelector('#progress-list');
-  list.replaceChildren(...actividades.map(activity => {
-    const item = element('li', '');
-    item.append(
-      element('span', activity.titulo),
-      element('span', earned.includes(activity.id) ? 'Completada' : 'Por jugar')
+  const groups = document.querySelector('#progress-groups');
+  groups.replaceChildren(...actividades.map(activity => {
+    const group = element('section', '', 'progress-group');
+    const heading = element('h3', activity.titulo);
+    heading.append(
+      element('span', earned.includes(activity.id) ? '★ Estrella ganada' : 'Estrella pendiente', 'progress-star')
     );
-    return item;
+    group.append(heading);
+
+    for (const level of activity.niveles) {
+      const practiced = level.preguntas.map(question => ({
+        text: question.texto,
+        result: readPractice(practiceKey(activity, level, question)),
+      })).filter(question => question.result);
+      const toReview = practiced.filter(question => question.result.review).length;
+      const details = element('details', '', 'progress-level');
+      const summary = element('summary', level.titulo);
+      summary.append(element('span',
+        `${practiced.length} de ${level.preguntas.length} practicados · ${toReview} para repasar`,
+        'progress-meta'
+      ));
+      details.append(summary);
+
+      const difficult = practiced.filter(question => question.result.mistakes > 0)
+        .sort((left, right) => Number(right.result.review) - Number(left.result.review)
+          || right.result.mistakes - left.result.mistakes);
+      if (difficult.length) {
+        const questions = element('ul', '', 'progress-questions');
+        for (const { text, result } of difficult) {
+          const item = element('li', text);
+          const errors = `${result.mistakes} ${result.mistakes === 1 ? 'error' : 'errores'}`;
+          item.append(element('span',
+            `${result.review ? 'Para repasar' : 'Superada'} · ${errors}`, 'progress-meta'
+          ));
+          questions.append(item);
+        }
+        details.append(questions);
+      } else {
+        details.append(element('p',
+          practiced.length ? 'Sin errores en los ejercicios practicados.' : 'Todavía no hay respuestas registradas.',
+          'progress-empty'
+        ));
+      }
+      group.append(details);
+    }
+
+    return group;
   }));
   progressDialog.showModal();
 });

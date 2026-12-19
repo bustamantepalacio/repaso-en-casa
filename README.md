@@ -9,7 +9,7 @@ Web en español con actividades de lectura, matemáticas y lógica para niños d
 - **Contenido.** Hay 81 ejercicios en español, nueve por nivel en cada tema. La web permite reintentar cada pregunta y muestra cuándo la respuesta es correcta.
 - **Rondas.** Cada intento tiene cuatro preguntas distintas de las de la ronda anterior del mismo nivel. Cuando vuelve a salir una pregunta, sus opciones cambian de orden. El historial se guarda en el navegador.
 - **Apoyo visual.** Los 27 ejercicios de Fácil muestran un dibujo, una serie o una fila de números. Todos los ejercicios incluyen una pista desplegable, con ilustraciones o diagramas en otros niveles cuando ayudan a razonar.
-- **Seguimiento.** Completar cualquier nivel da una estrella por tema. **Mi progreso** conserva las estrellas ya ganadas en este navegador. Otro dispositivo empieza con su propio progreso.
+- **Seguimiento.** Completar cualquier nivel da una estrella por tema. **Mi progreso** conserva las estrellas y muestra el número de ejercicios practicados por tema y nivel. Agrupa primero las preguntas pendientes de repaso, ordenadas por número de errores. Si más adelante se acierta una pregunta a la primera, aparece como superada. El historial de respuestas empieza al usar esta versión y se guarda en el navegador.
 - **Publicación.** El sitio está publicado en GitHub Pages desde la raíz de la rama `main`.
 - **Verificación.** Se probaron en Edge los nueve niveles, los reintentos, el guardado de estrellas al recargar y el diseño a 360 px de ancho.
 
@@ -18,10 +18,6 @@ Web en español con actividades de lectura, matemáticas y lógica para niños d
 | Fácil | Letras y sílabas | Conteo y orden hasta 10 | Clasificación y patrones sencillos |
 | Medio | Rimas y frases cortas | Sumas y restas hasta 10 | Reglas y secuencias |
 | Reto | Comprensión de historias de dos frases | Problemas con números hasta 20 | Acertijos con dos pistas |
-
-## Posibles mejoras
-
-- **Mostrar qué conviene repasar.** Guardar en el navegador los primeros intentos por tema y mostrar al adulto qué ejercicios costaron más.
 
 ## Publicar en GitHub Pages
 
