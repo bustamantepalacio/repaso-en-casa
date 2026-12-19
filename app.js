@@ -157,9 +157,12 @@ function audioControl(text, buttonLabel, disclosure) {
     }
 
     const voices = speech.getVoices().filter(voice => /^es(?:-|$)/i.test(voice.lang));
+    const googleVoices = voices.filter(voice => /^Google\b/i.test(voice.name));
+    const googleVoice = googleVoices.find(voice => voice.lang.toLowerCase() === 'es-es') ?? googleVoices[0];
     const previousVoice = voices.find(voice => voice.localService) ?? voices[0];
     const alternatives = voices.filter(voice => voice !== previousVoice);
-    const voice = alternatives.find(voice => voice.localService && voice.lang === previousVoice.lang)
+    const voice = googleVoice
+      ?? alternatives.find(voice => voice.localService && voice.lang === previousVoice.lang)
       ?? alternatives.find(voice => voice.localService)
       ?? alternatives[0]
       ?? previousVoice;
@@ -417,5 +420,6 @@ function showProgress(openLevel = null) {
 }
 
 progressCount.textContent = earned.length;
+window.speechSynthesis?.getVoices();
 gameDialog.addEventListener('close', () => stopSpeech?.());
 document.querySelector('#open-progress').addEventListener('click', () => showProgress());
