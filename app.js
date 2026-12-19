@@ -157,14 +157,19 @@ function audioControl(text, buttonLabel, disclosure) {
     }
 
     const voices = speech.getVoices().filter(voice => /^es(?:-|$)/i.test(voice.lang));
-    const voice = voices.find(voice => voice.localService) ?? voices[0];
+    const previousVoice = voices.find(voice => voice.localService) ?? voices[0];
+    const alternatives = voices.filter(voice => voice !== previousVoice);
+    const voice = alternatives.find(voice => voice.localService && voice.lang === previousVoice.lang)
+      ?? alternatives.find(voice => voice.localService)
+      ?? alternatives[0]
+      ?? previousVoice;
     const utterance = new SpeechSynthesisUtterance(text
       .replaceAll('+', ' más ')
       .replaceAll('−', ' menos ')
       .replaceAll('=', ' igual a ')
       .replaceAll(/_+/g, ', espacio en blanco'));
     utterance.lang = voice?.lang ?? 'es-ES';
-    utterance.rate = 0.88;
+    utterance.rate = 0.78;
     if (voice) utterance.voice = voice;
 
     function finish() {
