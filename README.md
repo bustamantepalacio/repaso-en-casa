@@ -13,13 +13,22 @@ Web en español con actividades de lectura, matemáticas y lógica para niños d
 - **Seguimiento.** Completar una ronda normal da una estrella por tema. **Mi progreso** conserva las estrellas y muestra el número de ejercicios practicados por tema y nivel. Agrupa primero las preguntas pendientes de repaso, ordenadas por número de errores. Si más adelante se acierta una pregunta a la primera, aparece como superada. El historial de respuestas empieza al usar esta versión y se guarda en el navegador.
 - **Repaso dirigido.** Abre un tema y nivel en **Mi progreso** y pulsa **Practicar pendientes** para jugar solo con sus preguntas marcadas para repasar. Al terminar, puedes volver al mismo nivel del resumen con la lista actualizada.
 - **Publicación.** El sitio está publicado en GitHub Pages desde la raíz de la rama `main`.
-- **Verificación.** Se probaron en Edge los nueve niveles, los reintentos, el guardado de estrellas al recargar y el diseño a 360 px de ancho.
+- **Verificación de las actividades.** Se probaron 27 rondas en los nueve niveles, incluidas la rotación de preguntas, la mezcla de opciones y los reintentos. También se comprobó el repaso de pendientes, la conservación del progreso al recargar y el diseño a 360 px de ancho.
+- **Verificación del audio.** En Edge se probó la lectura por separado del enunciado y de la pista con la voz Laura a velocidad 0,78. La preferencia por una voz de Google en español se verificó con una lista simulada. En Chrome se comprobó la reproducción con la voz de respaldo.
 
 | Nivel | Lectura | Matemáticas | Lógica |
 | --- | --- | --- | --- |
 | Fácil | Letras y sílabas | Conteo y orden hasta 10 | Clasificación y patrones sencillos |
 | Medio | Rimas y frases cortas | Sumas y restas hasta 10 | Reglas y secuencias |
 | Reto | Comprensión de historias de dos frases | Problemas con números hasta 20 | Acertijos con dos pistas |
+
+## Posibles mejoras
+
+1. **Elegir y preescuchar la voz.** Mostrar las voces en español que ofrece el navegador y permitir ajustar la velocidad. Probar una voz real de Google en un dispositivo donde esté disponible.
+2. **Ampliar la práctica por habilidad.** Añadir ejercicios de sílabas, cálculo y patrones en función de las dificultades observadas. Mostrar en **Mi progreso** qué habilidad se repite entre las preguntas pendientes.
+3. **Añadir pistas en pasos cortos.** Resaltar una sílaba, marcar el punto de partida en una fila de números o señalar la pareja que se repite en un patrón.
+4. **Guardar una copia del progreso.** Permitir exportar e importar estrellas y respuestas para recuperarlas o trasladarlas a otro navegador.
+5. **Verificar en teléfonos y tabletas.** Probar los botones de audio, la apertura de pistas y el repaso de pendientes en Android y iPad.
 
 ## Publicar en GitHub Pages
 
