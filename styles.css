@@ -65,6 +65,8 @@ dialog::backdrop { background: rgb(37 25 61 / 50%); }
 .answer:hover:not([aria-disabled="true"]) { border-color: var(--purple); background: #f8f4ff; }
 .answer[data-state="incorrect"] { border-color: #b76123; background: #fff4e6; }
 .answer[data-state="correct"] { border-color: #258059; background: #e6f7ee; font-weight: 750; }
+.level-choice { display: grid; gap: 4px; padding-block: 11px; }
+.level-description { color: var(--muted); font-size: .9rem; }
 .feedback { min-height: 24px; margin: 12px 0 8px; font-weight: 650; }
 .result-star { margin: 0; color: #996100; font-size: 2.5rem; line-height: 1; }
 .progress-list { list-style: none; display: grid; gap: 8px; padding: 0; }

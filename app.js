@@ -22,8 +22,31 @@ function element(tag, value, className) {
   return node;
 }
 
-function showQuestion(activity, index) {
-  const question = activity.preguntas[index];
+function showLevels(activity) {
+  const heading = element('h2', activity.titulo);
+  heading.id = 'game-title';
+  const prompt = element('p', 'Elige un nivel.', 'question');
+  prompt.tabIndex = -1;
+  const choices = element('div', '', 'answers');
+
+  for (const level of activity.niveles) {
+    const button = element('button', '', 'answer level-choice');
+    button.type = 'button';
+    button.append(
+      element('strong', level.titulo),
+      element('span', level.descripcion, 'level-description')
+    );
+    button.addEventListener('click', () => showQuestion(activity, level, 0));
+    choices.append(button);
+  }
+
+  gameContent.replaceChildren(heading, prompt, choices);
+  gameDialog.showModal();
+  prompt.focus();
+}
+
+function showQuestion(activity, level, index) {
+  const question = level.preguntas[index];
   const heading = element('h2', activity.titulo);
   heading.id = 'game-title';
   const prompt = element('p', question.texto, 'question');
@@ -31,7 +54,7 @@ function showQuestion(activity, index) {
   const answers = element('div', '', 'answers');
   const feedback = element('p', '', 'feedback');
   feedback.setAttribute('role', 'status');
-  const last = index === activity.preguntas.length - 1;
+  const last = index === level.preguntas.length - 1;
   const next = element('button', last ? 'Ver mi estrella' : 'Siguiente', 'primary-button');
   next.type = 'button';
   next.hidden = true;
@@ -63,14 +86,13 @@ function showQuestion(activity, index) {
 
   next.addEventListener('click', () => {
     if (last) showResult(activity);
-    else showQuestion(activity, index + 1);
+    else showQuestion(activity, level, index + 1);
   });
 
   gameContent.replaceChildren(
-    element('p', `Pregunta ${index + 1} de ${activity.preguntas.length}`, 'step'),
+    element('p', `${level.titulo} · Pregunta ${index + 1} de ${level.preguntas.length}`, 'step'),
     heading, prompt, answers, feedback, next
   );
-  if (!gameDialog.open) gameDialog.showModal();
   prompt.focus();
 }
 
@@ -108,12 +130,12 @@ for (const activity of actividades) {
   icon.setAttribute('aria-hidden', 'true');
   const action = element('span', '', 'card-action');
   action.append(
-    element('span', `${activity.preguntas.length} retos`, 'question-count'),
+    element('span', `${activity.niveles.length} niveles`, 'question-count'),
     element('span', 'Jugar →')
   );
   card.append(icon, element('span', activity.titulo, 'card-name'),
     element('span', activity.descripcion, 'card-description'), action);
-  card.addEventListener('click', () => showQuestion(activity, 0));
+  card.addEventListener('click', () => showLevels(activity));
   cards.append(card);
 }
 

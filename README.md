@@ -6,17 +6,22 @@ Web en español con actividades de lectura, matemáticas y lógica para niños d
 
 ## Progreso
 
-- **Contenido.** Hay 15 ejercicios en español, cinco por tema. La web permite reintentar cada pregunta y muestra cuándo la respuesta es correcta.
-- **Seguimiento.** La sección **Mi progreso** muestra qué temas se han completado. Cada tema da una estrella y el navegador la conserva al recargar la página. Otro dispositivo empieza con su propio progreso.
+- **Contenido.** Hay 54 ejercicios en español. Cada tema tiene tres niveles de seis preguntas. La web permite reintentar cada pregunta y muestra cuándo la respuesta es correcta.
+- **Seguimiento.** Completar cualquier nivel da una estrella por tema. **Mi progreso** conserva las estrellas ya ganadas en este navegador. Otro dispositivo empieza con su propio progreso.
 - **Publicación.** El sitio está publicado en GitHub Pages desde la raíz de la rama `main`.
-- **Verificación.** Se probaron en Edge los 15 ejercicios, los reintentos, el guardado al recargar y el diseño a 360 px de ancho. También se comprobó que la web publicada sirve los archivos del juego y la ilustración.
+- **Verificación.** Se probaron en Edge los nueve niveles, los reintentos, el guardado de estrellas al recargar y el diseño a 360 px de ancho.
+
+| Nivel | Lectura | Matemáticas | Lógica |
+| --- | --- | --- | --- |
+| Fácil | Letras y sílabas | Conteo y orden hasta 10 | Clasificación y patrones sencillos |
+| Medio | Rimas y frases cortas | Sumas y restas hasta 10 | Reglas y secuencias |
+| Reto | Comprensión de historias de dos frases | Problemas con números hasta 20 | Acertijos con dos pistas |
 
 ## Posibles mejoras
 
-1. **Ampliar los ejercicios por nivel.** Empezar con sílabas, sumas hasta 10 y patrones de dos elementos. Añadir retos más largos según lo que ya haga con soltura.
-2. **Añadir pistas visuales.** Usar dibujos para contar o reconocer palabras y ofrecer una pista cuando una pregunta cueste.
-3. **Variar cada sesión.** Seleccionar cinco preguntas de un banco más amplio y mezclar las opciones para que pueda repetir un tema con ejercicios distintos.
-4. **Mostrar qué conviene repasar.** Guardar en el navegador los primeros intentos por tema y mostrar al adulto qué ejercicios costaron más.
+1. **Añadir pistas visuales.** Usar dibujos para contar o reconocer palabras y ofrecer una pista cuando una pregunta cueste.
+2. **Variar cada sesión.** Seleccionar preguntas de un banco más amplio y mezclar las opciones para que pueda repetir un tema con ejercicios distintos.
+3. **Mostrar qué conviene repasar.** Guardar en el navegador los primeros intentos por tema y mostrar al adulto qué ejercicios costaron más.
 
 ## Publicar en GitHub Pages
 
@@ -29,7 +34,7 @@ Web en español con actividades de lectura, matemáticas y lógica para niños d
 
 ## Añadir ejercicios
 
-Edita [actividades.js](actividades.js). Dentro de `preguntas` copia una pregunta del tema que quieres ampliar y cambia su texto, sus opciones y el valor de `correcta`. El valor `0` corresponde a la primera opción, `1` a la segunda y `2` a la tercera.
+Edita [actividades.js](actividades.js). Busca el tema y el nivel que quieres ampliar dentro de `niveles`. Copia una entrada de `preguntas` y cambia el texto, las opciones y el valor de `correcta`. El valor `0` corresponde a la primera opción, `1` a la segunda y `2` a la tercera.
 
 ```js
 { texto: '¿Cuánto es 2 + 2?', opciones: ['3', '4', '5'], correcta: 1 },
