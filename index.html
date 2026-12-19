@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Actividades de lectura, matemáticas y lógica para repasar en casa a los 6 años.">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Repaso en casa</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="actividades.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">
+        <span class="brand-icon" aria-hidden="true">⌂</span>
+        <span>Repaso<span class="brand-accent"> en casa</span></span>
+      </a>
+      <button class="progress-button" id="open-progress" type="button">
+        <span class="star" aria-hidden="true">★</span> <span>Mi progreso</span>
+        <span class="progress-count" id="progress-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="hero-copy">
+        <p class="age"><span aria-hidden="true">✦</span> ACTIVIDADES PARA 6 AÑOS</p>
+        <h1 id="welcome-title">¡Vamos a<br><span>repasar!</span></h1>
+        <p class="hero-description">Lee, cuenta y resuelve pequeños retos.<br class="desktop-break"> Elige una actividad y gana estrellas.</p>
+        <a class="primary-button" href="#actividades">Ver actividades <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="hero-image" src="assets/zorro.webp" alt="" width="840" height="560">
+    </section>
+
+    <section class="activities" id="actividades" aria-labelledby="activities-title">
+      <h2 id="activities-title">¿Qué practicamos hoy?</h2>
+      <div class="cards" id="cards"></div>
+      <noscript>Activa JavaScript para jugar a las actividades.</noscript>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>Repaso en casa</span>
+    <span>El progreso se guarda en este navegador.</span>
+  </footer>
+
+  <dialog id="game-dialog" aria-labelledby="game-title">
+    <form method="dialog" class="dialog-close">
+      <button aria-label="Cerrar actividad" autofocus>×</button>
+    </form>
+    <div class="dialog-content" id="game-content"></div>
+  </dialog>
+
+  <dialog id="progress-dialog" aria-labelledby="progress-title">
+    <form method="dialog" class="dialog-close">
+      <button aria-label="Cerrar progreso" autofocus>×</button>
+    </form>
+    <div class="dialog-content">
+      <p class="result-star" aria-hidden="true">★</p>
+      <h2 id="progress-title">Mis estrellas</h2>
+      <p id="progress-summary"></p>
+      <ul class="progress-list" id="progress-list"></ul>
+    </div>
+  </dialog>
+</body>
+</html>
