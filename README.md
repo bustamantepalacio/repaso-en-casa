@@ -7,6 +7,7 @@ Web en español con actividades de lectura, matemáticas y lógica para niños d
 ## Progreso
 
 - **Contenido.** Hay 54 ejercicios en español. Cada tema tiene tres niveles de seis preguntas. La web permite reintentar cada pregunta y muestra cuándo la respuesta es correcta.
+- **Apoyo visual.** Los 18 ejercicios de Fácil muestran un dibujo, una serie o una fila de números. Los 54 ejercicios incluyen una pista desplegable, con ilustraciones o diagramas en otros niveles cuando ayudan a razonar.
 - **Seguimiento.** Completar cualquier nivel da una estrella por tema. **Mi progreso** conserva las estrellas ya ganadas en este navegador. Otro dispositivo empieza con su propio progreso.
 - **Publicación.** El sitio está publicado en GitHub Pages desde la raíz de la rama `main`.
 - **Verificación.** Se probaron en Edge los nueve niveles, los reintentos, el guardado de estrellas al recargar y el diseño a 360 px de ancho.
@@ -19,9 +20,8 @@ Web en español con actividades de lectura, matemáticas y lógica para niños d
 
 ## Posibles mejoras
 
-1. **Añadir pistas visuales.** Usar dibujos para contar o reconocer palabras y ofrecer una pista cuando una pregunta cueste.
-2. **Variar cada sesión.** Seleccionar preguntas de un banco más amplio y mezclar las opciones para que pueda repetir un tema con ejercicios distintos.
-3. **Mostrar qué conviene repasar.** Guardar en el navegador los primeros intentos por tema y mostrar al adulto qué ejercicios costaron más.
+1. **Variar cada sesión.** Seleccionar preguntas de un banco más amplio y mezclar las opciones para que pueda repetir un tema con ejercicios distintos.
+2. **Mostrar qué conviene repasar.** Guardar en el navegador los primeros intentos por tema y mostrar al adulto qué ejercicios costaron más.
 
 ## Publicar en GitHub Pages
 
@@ -36,8 +36,14 @@ Web en español con actividades de lectura, matemáticas y lógica para niños d
 
 Edita [actividades.js](actividades.js). Busca el tema y el nivel que quieres ampliar dentro de `niveles`. Copia una entrada de `preguntas` y cambia el texto, las opciones y el valor de `correcta`. El valor `0` corresponde a la primera opción, `1` a la segunda y `2` a la tercera.
 
+En `pista`, da un paso que ayude a pensar la respuesta. Si incluyes `dibujo`, descríbelo también en `alternativa` para lectores de pantalla.
+
 ```js
-{ texto: '¿Cuánto es 2 + 2?', opciones: ['3', '4', '5'], correcta: 1 },
+{
+  texto: '¿Cuánto es 2 + 2?', opciones: ['3', '4', '5'], correcta: 1,
+  dibujo: '● ● + ● ●', alternativa: 'Dos puntos más otros dos puntos',
+  pista: 'Junta los dos grupos y cuenta todos los puntos.',
+},
 ```
 
 Al guardar en la rama de publicación, GitHub Pages actualiza la web con los nuevos ejercicios.

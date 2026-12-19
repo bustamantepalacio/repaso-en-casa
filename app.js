@@ -51,6 +51,19 @@ function showQuestion(activity, level, index) {
   heading.id = 'game-title';
   const prompt = element('p', question.texto, 'question');
   prompt.tabIndex = -1;
+  const support = element('div', '', 'question-support');
+  const hint = element('details', '', 'question-hint');
+  hint.append(element('summary', 'Pista'), element('p', question.pista));
+
+  if (question.dibujo) {
+    const drawing = element('p', question.dibujo, 'question-drawing');
+    drawing.setAttribute('role', 'img');
+    drawing.setAttribute('aria-label', question.alternativa);
+    if (level === activity.niveles[0]) support.append(drawing);
+    else hint.append(drawing);
+  }
+  support.append(hint);
+
   const answers = element('div', '', 'answers');
   const feedback = element('p', '', 'feedback');
   feedback.setAttribute('role', 'status');
@@ -91,7 +104,7 @@ function showQuestion(activity, level, index) {
 
   gameContent.replaceChildren(
     element('p', `${level.titulo} · Pregunta ${index + 1} de ${level.preguntas.length}`, 'step'),
-    heading, prompt, answers, feedback, next
+    heading, prompt, support, answers, feedback, next
   );
   prompt.focus();
 }
