@@ -62,7 +62,7 @@ function shuffle(items) {
   return shuffled;
 }
 
-function startRound(activity, level) {
+function startRound(activity, level, reviewQuestions = null) {
   const key = `repaso-en-casa:ronda:${activity.id}:${level.titulo}`;
   let previous = roundHistory.get(key);
   try {
@@ -72,8 +72,8 @@ function startRound(activity, level) {
   }
 
   const lastQuestions = new Set(Array.isArray(previous?.preguntas) ? previous.preguntas : []);
-  const shuffled = shuffle(level.preguntas);
-  const selected = shuffled.filter(question => !lastQuestions.has(question.texto))
+  const shuffled = shuffle(reviewQuestions ?? level.preguntas);
+  const selected = reviewQuestions ? shuffled : shuffled.filter(question => !lastQuestions.has(question.texto))
     .concat(shuffled.filter(question => lastQuestions.has(question.texto)))
     .slice(0, questionsPerRound);
   const orders = { ...previous?.opciones };
@@ -91,14 +91,17 @@ function startRound(activity, level) {
     };
   });
 
-  const history = { preguntas: selected.map(question => question.texto), opciones: orders };
+  const history = {
+    preguntas: reviewQuestions ? [...lastQuestions] : selected.map(question => question.texto),
+    opciones: orders,
+  };
   roundHistory.set(key, history);
   try {
     localStorage.setItem(key, JSON.stringify(history));
   } catch {
     // La ronda actual y las siguientes funcionan sin guardar en disco.
   }
-  showQuestion(activity, level, round, 0);
+  showQuestion({ activity, level, round, reviewing: Boolean(reviewQuestions) }, 0);
 }
 
 function showLevels(activity) {
@@ -124,7 +127,8 @@ function showLevels(activity) {
   prompt.focus();
 }
 
-function showQuestion(activity, level, round, index) {
+function showQuestion(session, index) {
+  const { activity, level, round, reviewing } = session;
   const question = round[index];
   const heading = element('h2', activity.titulo);
   heading.id = 'game-title';
@@ -147,7 +151,9 @@ function showQuestion(activity, level, round, index) {
   const feedback = element('p', '', 'feedback');
   feedback.setAttribute('role', 'status');
   const last = index === round.length - 1;
-  const next = element('button', last ? 'Ver mi estrella' : 'Siguiente', 'primary-button');
+  let nextLabel = 'Siguiente';
+  if (last) nextLabel = reviewing ? 'Terminar repaso' : 'Ver mi estrella';
+  const next = element('button', nextLabel, 'primary-button');
   next.type = 'button';
   next.hidden = true;
   const key = practiceKey(activity, level, question);
@@ -182,15 +188,31 @@ function showQuestion(activity, level, round, index) {
   });
 
   next.addEventListener('click', () => {
-    if (last) showResult(activity);
-    else showQuestion(activity, level, round, index + 1);
+    if (!last) showQuestion(session, index + 1);
+    else if (reviewing) showReviewResult(session);
+    else showResult(activity);
   });
 
   gameContent.replaceChildren(
-    element('p', `${level.titulo} · Pregunta ${index + 1} de ${round.length}`, 'step'),
+    element('p', `${reviewing ? 'Repaso · ' : ''}${level.titulo} · Pregunta ${index + 1} de ${round.length}`, 'step'),
     heading, prompt, support, answers, feedback, next
   );
+  if (!gameDialog.open) gameDialog.showModal();
   prompt.focus();
+}
+
+function showReviewResult({ activity, level, round }) {
+  const pending = round.filter(question => readPractice(practiceKey(activity, level, question))?.review).length;
+  const heading = element('h2', '¡Repaso terminado!');
+  heading.id = 'game-title';
+  const message = element('p', pending
+    ? `De esta ronda, ${pending} ${pending === 1 ? 'pregunta sigue pendiente' : 'preguntas siguen pendientes'}.`
+    : 'Has superado todas las preguntas de este repaso.');
+  const done = element('button', 'Volver a Mi progreso', 'primary-button');
+  done.type = 'button';
+  done.addEventListener('click', () => gameDialog.close());
+  gameContent.replaceChildren(heading, message, done);
+  done.focus();
 }
 
 function showResult(activity) {
@@ -236,11 +258,11 @@ for (const activity of actividades) {
   cards.append(card);
 }
 
-progressCount.textContent = earned.length;
-document.querySelector('#open-progress').addEventListener('click', () => {
+function showProgress(openLevel = null) {
   document.querySelector('#progress-summary').textContent =
     `Has conseguido ${earned.length} de ${actividades.length} estrellas.`;
   const groups = document.querySelector('#progress-groups');
+  let focusTarget;
   groups.replaceChildren(...actividades.map(activity => {
     const group = element('section', '', 'progress-group');
     const heading = element('h3', activity.titulo);
@@ -262,6 +284,26 @@ document.querySelector('#open-progress').addEventListener('click', () => {
         'progress-meta'
       ));
       details.append(summary);
+      if (level === openLevel) {
+        details.open = true;
+        focusTarget = summary;
+      }
+
+      if (toReview) {
+        const button = element('button', 'Practicar pendientes', 'primary-button progress-review');
+        button.type = 'button';
+        button.addEventListener('click', () => {
+          const pending = level.preguntas.filter(question => readPractice(practiceKey(activity, level, question))?.review);
+          if (pending.length) {
+            progressDialog.close();
+            gameDialog.addEventListener('close', () => showProgress(level), { once: true });
+            startRound(activity, level, pending);
+          } else {
+            showProgress(level);
+          }
+        });
+        details.append(button);
+      }
 
       const difficult = practiced.filter(question => question.result.mistakes > 0)
         .sort((left, right) => Number(right.result.review) - Number(left.result.review)
@@ -288,5 +330,9 @@ document.querySelector('#open-progress').addEventListener('click', () => {
 
     return group;
   }));
-  progressDialog.showModal();
-});
+  if (!progressDialog.open) progressDialog.showModal();
+  focusTarget?.focus();
+}
+
+progressCount.textContent = earned.length;
+document.querySelector('#open-progress').addEventListener('click', () => showProgress());

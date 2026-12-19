@@ -81,6 +81,7 @@ dialog::backdrop { background: rgb(37 25 61 / 50%); }
 .progress-star { color: #825300; font: 650 .82rem "Segoe UI", system-ui, sans-serif; }
 .progress-level { margin-top: 6px; border-radius: 10px; background: #f7f3ff; }
 .progress-level summary { min-height: 48px; padding: 8px 12px; cursor: pointer; font-weight: 750; }
+.progress-review { margin: 0 12px 12px; }
 .progress-meta { display: block; margin-top: 2px; font-weight: 500; }
 .progress-level summary .progress-meta { padding-left: 1rem; }
 .progress-questions { display: grid; gap: 8px; margin: 0; padding: 0 14px 12px 30px; }
