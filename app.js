@@ -7,6 +7,7 @@ const storageKey = 'repaso-en-casa:estrellas';
 const roundHistory = new Map();
 const unsavedPractice = new Map();
 const questionsPerRound = 4;
+let stopSpeech;
 
 let earned = [];
 try {
@@ -127,6 +128,86 @@ function showLevels(activity) {
   prompt.focus();
 }
 
+function audioControl(question, hint, drawingVisible) {
+  const control = element('div', '', 'question-audio');
+  const button = element('button', '', 'listen-button');
+  button.type = 'button';
+  const icon = element('span', '🔊');
+  icon.setAttribute('aria-hidden', 'true');
+  const label = element('span', 'Escuchar');
+  button.append(icon, label);
+  const status = element('p', '', 'audio-status');
+  status.setAttribute('role', 'status');
+  control.append(button, status);
+
+  button.addEventListener('click', () => {
+    if (stopSpeech) {
+      stopSpeech();
+      return;
+    }
+
+    const speech = window.speechSynthesis;
+    if (!speech || typeof SpeechSynthesisUtterance !== 'function') {
+      status.textContent = 'Este navegador no permite leer en voz alta.';
+      return;
+    }
+
+    const parts = [question.texto];
+    if (drawingVisible && question.alternativa) parts.push(question.alternativa);
+    parts.push(`Opciones. ${question.opciones.join('. ')}.`);
+    if (hint.open) {
+      parts.push(`Pista. ${question.pista}`);
+      if (!drawingVisible && question.alternativa) parts.push(question.alternativa);
+    }
+
+    const voices = speech.getVoices().filter(voice => /^es(?:-|$)/i.test(voice.lang));
+    const voice = voices.find(voice => voice.localService) ?? voices[0];
+    const utterances = parts.map(text => {
+      const utterance = new SpeechSynthesisUtterance(text
+        .replaceAll('+', ' más ')
+        .replaceAll('−', ' menos ')
+        .replaceAll('=', ' igual a ')
+        .replaceAll(/_+/g, ', espacio en blanco'));
+      utterance.lang = voice?.lang ?? 'es-ES';
+      utterance.rate = 0.88;
+      if (voice) utterance.voice = voice;
+      return utterance;
+    });
+
+    function finish() {
+      if (stopSpeech !== stop) return;
+      stopSpeech = undefined;
+      label.textContent = 'Escuchar';
+    }
+
+    function stop() {
+      finish();
+      speech.cancel();
+    }
+
+    function fail() {
+      if (stopSpeech !== stop) return;
+      stop();
+      status.textContent = 'No se pudo reproducir el audio. Comprueba que el dispositivo tenga una voz en español.';
+    }
+
+    status.textContent = '';
+    label.textContent = 'Detener audio';
+    stopSpeech = stop;
+    utterances.at(-1).onend = finish;
+    try {
+      for (const utterance of utterances) {
+        utterance.onerror = fail;
+        speech.speak(utterance);
+      }
+    } catch {
+      fail();
+    }
+  });
+
+  return control;
+}
+
 function showQuestion(session, index) {
   const { activity, level, round, reviewing } = session;
   const question = round[index];
@@ -137,12 +218,13 @@ function showQuestion(session, index) {
   const support = element('div', '', 'question-support');
   const hint = element('details', '', 'question-hint');
   hint.append(element('summary', 'Pista'), element('p', question.pista));
+  const drawingVisible = level === activity.niveles[0];
 
   if (question.dibujo) {
     const drawing = element('p', question.dibujo, 'question-drawing');
     drawing.setAttribute('role', 'img');
     drawing.setAttribute('aria-label', question.alternativa);
-    if (level === activity.niveles[0]) support.append(drawing);
+    if (drawingVisible) support.append(drawing);
     else hint.append(drawing);
   }
   support.append(hint);
@@ -188,6 +270,7 @@ function showQuestion(session, index) {
   });
 
   next.addEventListener('click', () => {
+    stopSpeech?.();
     if (!last) showQuestion(session, index + 1);
     else if (reviewing) showReviewResult(session);
     else showResult(activity);
@@ -195,7 +278,7 @@ function showQuestion(session, index) {
 
   gameContent.replaceChildren(
     element('p', `${reviewing ? 'Repaso · ' : ''}${level.titulo} · Pregunta ${index + 1} de ${round.length}`, 'step'),
-    heading, prompt, support, answers, feedback, next
+    heading, prompt, audioControl(question, hint, drawingVisible), support, answers, feedback, next
   );
   if (!gameDialog.open) gameDialog.showModal();
   prompt.focus();
@@ -335,4 +418,5 @@ function showProgress(openLevel = null) {
 }
 
 progressCount.textContent = earned.length;
+gameDialog.addEventListener('close', () => stopSpeech?.());
 document.querySelector('#open-progress').addEventListener('click', () => showProgress());

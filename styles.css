@@ -60,6 +60,10 @@ dialog::backdrop { background: rgb(37 25 61 / 50%); }
 .dialog-content h2 { margin: 8px 42px 12px 0; font-size: 1.7rem; }
 .step { margin: 0 42px 0 0; color: var(--purple); font-weight: 700; }
 .question { margin: 16px 0; font-size: 1.22rem; font-weight: 650; }
+.question-audio { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
+.listen-button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 13px; border: 1px solid #e8e1f3; border-radius: 10px; background: #f0e9ff; color: var(--purple); font-weight: 750; }
+.listen-button:hover { background: #e9dffb; }
+.audio-status { margin: 0; color: var(--muted); font-size: .88rem; }
 .question-support { display: grid; gap: 8px; margin-bottom: 12px; }
 .question-drawing { margin: 0; padding: 8px 10px; border-radius: 12px; background: #f0e9ff; color: #44258e; font: 700 clamp(1.25rem, 5.5vw, 2rem)/1.4 "Segoe UI", "Segoe UI Emoji", "Apple Color Emoji", system-ui, sans-serif; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
 .question-hint { padding-inline: 12px; border: 1px solid #e8e1f3; border-radius: 10px; background: #faf7ff; }
